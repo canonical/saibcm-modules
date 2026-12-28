@@ -50,12 +50,6 @@ obj-m := $(MODULE)
 include $(SDK)/make/Make.config
 CFLAGS :=
 
-# Linux 7.0 kbuild runs objtool at module link (CONFIG_X86_KERNEL_IBT), but
-# linux-sonic-headers-7.0.0-1002 ships no objtool binary -> "objtool: not found"
-# (Error 127). opennsl ships prebuilt objects, so this validation doesn't apply;
-# no-op it (included before scripts/Makefile.lib, so this override wins).
-override objtool := true
-
 ifeq (1,$(NO_PRECOMPILED_MODULE))
 # {
 #
